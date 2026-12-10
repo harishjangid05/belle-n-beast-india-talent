@@ -57,7 +57,7 @@
     const title = document.createElement('strong');
     title.textContent = name;
     const sub = document.createElement('small');
-    sub.textContent = `${state} · Venue TBD · Jan 18–25`;
+    sub.textContent = `${state} · Venue TBD · Feb 11–18`;
     tile.append(n,title,sub);
     tile.setAttribute('aria-label',`Choose ${name} as your preferred audition city`);
     tile.addEventListener('click', () => {
@@ -237,7 +237,7 @@
     const backBtn = q('#bnm-back');
     const nextLabel = q('#bnm-next-label');
     const done = q('#bnm-done');
-    const EVENT_LAST = '2027-01-25';
+    const EVENT_LAST = '2027-02-18';
     const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let step = 1;
     let lastTrigger = null;
@@ -479,7 +479,7 @@
         const digits = el.phone.value.replace(/\D/g, '').length;
         if (el.phone.value.trim() && (digits < 10 || digits > 15)) fail(el.phone, 'Enter a valid mobile / WhatsApp number (10–15 digits).');
         if (el.dob.value.trim() && !dobISO()) fail(el.dob, 'Enter your date of birth as DD/MM/YYYY.');
-        else if (el.dob.value.trim() && ageOn(dobISO(), EVENT_LAST) < 21) fail(el.dob, 'Applicants must be at least 21 years old by 25/01/2027.');
+        else if (el.dob.value.trim() && ageOn(dobISO(), EVENT_LAST) < 21) fail(el.dob, 'Applicants must be at least 21 years old by 18/02/2027.');
       }
       if (n === 2 && drop.closest('.enq-field').classList.contains('is-invalid')) bad.push(drop.closest('.enq-field'));
       if (n === 3) {
@@ -509,7 +509,7 @@
 
     // ---- review ----
     function prettyDate(v) {
-      if (!/^2027-01-(1[89]|2[0-5])$/.test(v)) return v || 'Not selected';
+      if (!/^2027-02-(1[1-8])$/.test(v)) return v || 'Not selected';
       return `${new Date(`${v}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'long' })}, ${ddmmyyyy(v)}`;
     }
     const TIME = { morning: 'Morning (exact time TBD)', afternoon: 'Afternoon (exact time TBD)', evening: 'Evening (exact time TBD)' };

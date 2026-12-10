@@ -5,7 +5,7 @@
 require __DIR__ . '/lib.php';
 
 const CITIES = ['Mumbai','Delhi','Bengaluru','Hyderabad','Chennai','Kolkata','Pune','Ahmedabad','Jaipur','Chandigarh','Lucknow','Indore','Surat','Bhopal','Kochi','Panaji','Nagpur','Guwahati','Bhubaneswar','Coimbatore'];
-const DATES = ['2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23','2027-01-24','2027-01-25'];
+const DATES = ['2027-02-11','2027-02-12','2027-02-13','2027-02-14','2027-02-15','2027-02-16','2027-02-17','2027-02-18'];
 const TIMES = ['morning','afternoon','evening'];
 
 $a = require_post_json();
