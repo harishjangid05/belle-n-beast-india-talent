@@ -393,3 +393,7 @@ body.bnm-printing .bnm-popper,body.bnm-printing .bnm-confetti{display:none!impor
 }
 @keyframes stripMarquee{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip-marquee__track{animation:none}}
+
+/* Footer fee / organiser note */
+.footer-note{border-top:1px solid var(--lightline);padding:22px 0 24px;margin:0;max-width:900px;font-size:13px;line-height:1.8;color:#aeb3a8}
+@media(max-width:690px){.footer-note{font-size:12px;padding:18px 0 20px}}
