@@ -1,7 +1,7 @@
 /* Belle N Beast India Talent Hunt 2027.
    The application form lives in a popup (#apply-modal), opened by every "apply" link.
    Its ₹850 fee is paid via Razorpay: orders are created and verified server-side by
-   netlify/functions/create-order.js and verify-payment.js (no secret key in this file).
+   api/create-order.php and api/verify-payment.php (no secret key in this file).
    The only network calls are to those two functions and Razorpay Checkout; the only
    browser storage is the confirmed registration (so the ID survives a reload).
    The enquiry form only opens the visitor's own email app / WhatsApp with a pre-filled message. */
@@ -564,9 +564,10 @@
       panel.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
     }
     // ---- Razorpay payment ----
-    // The browser never sees the secret key. The server (Netlify Functions) creates the
+    // The browser never sees the secret key. The server (PHP files in api/) creates the
     // order + registration ID and verifies the payment signature before confirming.
-    const PAY_API = (document.documentElement.dataset.payApi || '/.netlify/functions').replace(/\/$/, '');
+    const PAY_API = (document.documentElement.dataset.payApi || 'api').replace(/\/$/, '');
+    const PAY_EXT = document.documentElement.dataset.payExt || ''; // ".php" on Hostinger
     // <html data-pay-mode="demo"> → dummy Razorpay checkout, runs fully in the browser,
     // no keys/server needed and NO money is charged. Set data-pay-mode="live" for real Razorpay.
     const DEMO = document.documentElement.dataset.payMode !== 'live';
@@ -587,7 +588,7 @@
     async function api(path, body) {
       let res;
       try {
-        res = await fetch(`${PAY_API}/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        res = await fetch(`${PAY_API}/${path}${PAY_EXT}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       } catch {
         throw new Error('The payment service is unavailable right now. Please try again in a moment.');
       }

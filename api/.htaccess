@@ -1,0 +1,5 @@
+# Only the two payment endpoints may be called from the web.
+<FilesMatch "^(lib\.php|.*config.*\.php)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
