@@ -403,3 +403,10 @@ body.bnm-printing .bnm-popper,body.bnm-printing .bnm-confetti{display:none!impor
 .footer-top a[href^="mailto:"]{overflow-wrap:anywhere}
 @media(max-width:990px){.footer-top{grid-template-columns:1fr 1fr}}
 @media(max-width:690px){.footer-top{grid-template-columns:1fr 1fr}}
+
+/* Footer social links */
+.footer-social{display:flex;gap:12px;margin-top:22px}
+.footer-top .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(224,206,164,.35);border-radius:50%;color:var(--gold);transition:background .2s,color .2s,border-color .2s}
+.footer-top .footer-social a:hover{background:var(--gold);color:#0e110e;border-color:var(--gold)}
+.footer-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-social svg .fill{fill:currentColor}
