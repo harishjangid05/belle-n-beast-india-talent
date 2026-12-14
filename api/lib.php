@@ -32,24 +32,34 @@ function require_post_json() {
     return $data;
 }
 
+// Reads razorpay-config.php (Razorpay keys + email settings). Looked for, in order:
+// one level above public_html (recommended), further up, then inside public_html/api/
+// (blocked from the web by api/.htaccess).
+function app_config() {
+    static $cfg = null;
+    if ($cfg !== null) return $cfg;
+    $cfg = [];
+    $places = [dirname(__DIR__, 2), dirname(__DIR__, 3), dirname(__DIR__, 4), __DIR__];
+    foreach ($places as $dir) {
+        $file = $dir . '/razorpay-config.php';
+        if (@is_readable($file)) {
+            $loaded = include $file;
+            if (is_array($loaded)) $cfg = $loaded;
+            break;
+        }
+    }
+    return $cfg;
+}
+
 function rzp_keys() {
     static $keys = null;
     if ($keys !== null) return $keys;
     $id = getenv('RAZORPAY_KEY_ID') ?: '';
     $secret = getenv('RAZORPAY_KEY_SECRET') ?: '';
     if (!$id || !$secret) {
-        // Looked for, in order: one level above public_html (recommended), further up,
-        // then inside public_html/api/ (blocked from the web by api/.htaccess).
-        $places = [dirname(__DIR__, 2), dirname(__DIR__, 3), dirname(__DIR__, 4), __DIR__];
-        foreach ($places as $dir) {
-            $file = $dir . '/razorpay-config.php';
-            if (@is_readable($file)) {
-                $cfg = include $file;
-                $id = trim($cfg['key_id'] ?? '');
-                $secret = trim($cfg['key_secret'] ?? '');
-                break;
-            }
-        }
+        $cfg = app_config();
+        $id = trim($cfg['key_id'] ?? '');
+        $secret = trim($cfg['key_secret'] ?? '');
     }
     if (!$id || !$secret) throw new ApiError('Payment is not configured yet.', 503);
     return $keys = ['id' => $id, 'secret' => $secret];

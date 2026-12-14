@@ -17,3 +17,11 @@ Plain HTML/CSS/JS website. The ₹850 Razorpay payment runs on PHP files in `api
 - "The payment service is unavailable…" → check hPanel → Advanced → Error logs.
 
 Payment mode is set on `<html>` in `index.html`: `data-pay-mode="live"` (real Razorpay) or `"demo"` (dummy checkout, no money charged).
+
+## Confirmation email
+After a payment is verified, `api/verify-payment.php` emails the applicant their full booking details
+(registration ID, profession, city, date, time preference, payment ID, amount) via `api/mailer.php`,
+with a copy to `admin_email`.
+1. hPanel → Emails → create the mailbox `hello@bellenbeast.com`.
+2. Put its password in `razorpay-config.php` (`smtp_pass`) and upload that file to the server.
+3. If no email arrives, check hPanel → Advanced → Error logs for lines starting with `mailer:`.

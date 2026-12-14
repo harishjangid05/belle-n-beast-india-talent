@@ -810,6 +810,7 @@
       row(sum, 'Date', prettyDate(r.eventDate || app?.eventDate));
       row(sum, 'Time preference', TIME[r.timePreference || app?.timePreference] || 'TBD');
       row(sum, 'Amount paid', `₹${((r.amount || 85000) / 100).toLocaleString('en-IN')}`);
+      if (r.emailSent && r.email) row(sum, 'Confirmation email', `Sent to ${r.email}`);
       const st = document.createElement('div');
       st.innerHTML = r.test
         ? '<dt>Status</dt><dd class="is-flag">Test payment · no money charged</dd>'
